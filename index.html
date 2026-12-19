@@ -696,6 +696,10 @@
             outline: none !important;
             box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.25) !important;
         }
+        #setupView input::placeholder {
+            color: #64748b !important;
+            opacity: 1 !important;
+        }
         /* Global Button Base & Offline/CDN-Independent High-Contrast Fallbacks */
         button {
             cursor: pointer;
@@ -1152,19 +1156,19 @@
             <div class="space-y-4 mb-6">
                 <div>
                     <label class="text-[10px] text-gray-500 uppercase font-bold tracking-wider block mb-1">Player 1</label>
-                    <input type="text" id="setupP1" value="Player 1" class="w-full bg-gray-950/60 border border-white/10 focus:border-brand-primary focus:ring-1 focus:ring-brand-primary/50 focus:outline-none rounded-xl p-3 text-white text-sm transition duration-200">
+                    <input type="text" id="setupP1" placeholder="Player 1" class="w-full bg-gray-950/60 border border-white/10 focus:border-brand-primary focus:ring-1 focus:ring-brand-primary/50 focus:outline-none rounded-xl p-3 text-white text-sm transition duration-200">
                 </div>
                 <div>
                     <label class="text-[10px] text-gray-500 uppercase font-bold tracking-wider block mb-1">Player 2</label>
-                    <input type="text" id="setupP2" value="Player 2" class="w-full bg-gray-950/60 border border-white/10 focus:border-brand-primary focus:ring-1 focus:ring-brand-primary/50 focus:outline-none rounded-xl p-3 text-white text-sm transition duration-200">
+                    <input type="text" id="setupP2" placeholder="Player 2" class="w-full bg-gray-950/60 border border-white/10 focus:border-brand-primary focus:ring-1 focus:ring-brand-primary/50 focus:outline-none rounded-xl p-3 text-white text-sm transition duration-200">
                 </div>
                 <div>
                     <label class="text-[10px] text-gray-500 uppercase font-bold tracking-wider block mb-1">Player 3</label>
-                    <input type="text" id="setupP3" value="Player 3" class="w-full bg-gray-950/60 border border-white/10 focus:border-brand-primary focus:ring-1 focus:ring-brand-primary/50 focus:outline-none rounded-xl p-3 text-white text-sm transition duration-200">
+                    <input type="text" id="setupP3" placeholder="Player 3" class="w-full bg-gray-950/60 border border-white/10 focus:border-brand-primary focus:ring-1 focus:ring-brand-primary/50 focus:outline-none rounded-xl p-3 text-white text-sm transition duration-200">
                 </div>
                 <div>
                     <label class="text-[10px] text-gray-500 uppercase font-bold tracking-wider block mb-1">Player 4</label>
-                    <input type="text" id="setupP4" value="Player 4" class="w-full bg-gray-950/60 border border-white/10 focus:border-brand-primary focus:ring-1 focus:ring-brand-primary/50 focus:outline-none rounded-xl p-3 text-white text-sm transition duration-200">
+                    <input type="text" id="setupP4" placeholder="Player 4" class="w-full bg-gray-950/60 border border-white/10 focus:border-brand-primary focus:ring-1 focus:ring-brand-primary/50 focus:outline-none rounded-xl p-3 text-white text-sm transition duration-200">
                 </div>
                 <div>
                     <label class="text-[10px] text-gray-500 uppercase font-bold tracking-wider block mb-1">Dollar Value Per Point ($)</label>
@@ -1642,11 +1646,11 @@
                 settlement.style.setProperty('display', 'none', 'important');
             }
 
-            // Set inputs to active game values if mid-match
-            document.getElementById('setupP1').value = PLAYERS[0];
-            document.getElementById('setupP2').value = PLAYERS[1];
-            document.getElementById('setupP3').value = PLAYERS[2];
-            document.getElementById('setupP4').value = PLAYERS[3];
+            // Populate active player names mid-match; keep empty for new game placeholders
+            document.getElementById('setupP1').value = isMidMatch ? PLAYERS[0] : "";
+            document.getElementById('setupP2').value = isMidMatch ? PLAYERS[1] : "";
+            document.getElementById('setupP3').value = isMidMatch ? PLAYERS[2] : "";
+            document.getElementById('setupP4').value = isMidMatch ? PLAYERS[3] : "";
             document.getElementById('setupDollar').value = unitVal;
 
             if (isMidMatch) {
@@ -1865,11 +1869,12 @@
         }
 
         function syncSettingsInputs() {
+            const hasActiveGame = Boolean(activeGameSessionId);
             document.getElementById('setupDollar').value = unitVal;
-            document.getElementById('setupP1').value = PLAYERS[0];
-            document.getElementById('setupP2').value = PLAYERS[1];
-            document.getElementById('setupP3').value = PLAYERS[2];
-            document.getElementById('setupP4').value = PLAYERS[3];
+            document.getElementById('setupP1').value = hasActiveGame ? PLAYERS[0] : "";
+            document.getElementById('setupP2').value = hasActiveGame ? PLAYERS[1] : "";
+            document.getElementById('setupP3').value = hasActiveGame ? PLAYERS[2] : "";
+            document.getElementById('setupP4').value = hasActiveGame ? PLAYERS[3] : "";
         }
 
         function init() {
